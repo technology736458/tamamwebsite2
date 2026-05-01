@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamam Media | تمام ميديا - نحو حضور أقوى</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="تمام ميديا - وكالة تسويق وإنتاج إعلامي رائدة في تعز، اليمن. نقدم حلول الهوية البصرية، التسويق الرقمي، وتطوير المواقع.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo (Arabic) & Poppins (English) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Animate.css for smooth reveals -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#21214f',    /* Teal */
+                        secondary: '#da8827',  /* Orange */
+                        dark: '#0f172a',
+                    },
+                    fontFamily: {
+                        arabic: ['alexanderia', 'alexanderia'],
+                        english: ['Poppins', 'alexanderia'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+      :root{
+  --primary:#1B2A4A;
+  --primary-light:#2a3f6e;
+  --secondary:#D4952A;
+  --secondary-light:#e8b05a;
+  --white:#fff;
+  --light:#f8f9fa;
+  --gray:#6c757d;
+  --light-gray:#e9ecef;
+  --dark:#1a1a2e;
+
+  --shadow:0 4px 20px rgba(0,0,0,.08);
+  --shadow-lg:0 10px 40px rgba(0,0,0,.12);
+
+  --radius:16px;
+  --radius-sm:8px;
+
+  --transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+
+/* الخطوط */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700&display=swap');
+
+body{
+  font-family: 'Cairo', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+/* لو إنجليزي */
+[dir="ltr"] body{
+  font-family: 'Poppins', sans-serif;
+}
+
+/* أزرار أساسية */
+.btn-primary{
+  background: var(--secondary);
+  color: #fff;
+}
+
+.btn-primary:hover{
+  background: var(--secondary-light);
+}
+
+.btn-secondary{
+  background: var(--primary);
+  color:#fff;
+}
+
+.btn-secondary:hover{
+  background: var(--primary-light);
+}
+
+/* روابط وهيدر */
+a:hover{
+  color: var(--secondary);
+}
+
+/* Navbar */
+.navbar{
+  background: rgba(255,255,255,.95);
+}
+
+/* Hero */
+.hero{
+  background: linear-gradient(135deg,var(--primary) 0%,#0f1a33 40%,var(--primary-light) 100%);
+}
+
+/* بطاقات */
+.card, .service-category, .vmv-card{
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Hover */
+.card:hover{
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+}
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 sticky-nav border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="showPage('home')">
+                    <span class="text-2xl font-black text-primary tracking-tighter">TAMAM<span class="text-secondary">MEDIA</span></span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8 rtl:space-x-reverse">
+                    <a href="javascript:void(0)" onclick="showPage('home')" data-key="nav_home" class="font-bold text-gray-700 hover:text-primary transition">الرئيسية</a>
+                    <a href="javascript:void(0)" onclick="showPage('about')" data-key="nav_about" class="font-bold text-gray-700 hover:text-primary transition">من نحن</a>
+                    <a href="javascript:void(0)" onclick="showPage('services')" data-key="nav_services" class="font-bold text-gray-700 hover:text-primary transition">خدماتنا</a>
+                    <a href="javascript:void(0)" onclick="showPage('portfolio')" data-key="nav_portfolio" class="font-bold text-gray-700 hover:text-primary transition">أعمالنا</a>
+                    <a href="javascript:void(0)" onclick="showPage('contact')" data-key="nav_contact" class="font-bold text-gray-700 hover:text-primary transition">اتصل بنا</a>
+                    
+                    <button onclick="toggleLanguage()" class="bg-gray-100 px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2 hover:bg-primary hover:text-white transition">
+                        <i class="fas fa-globe"></i>
+                        <span id="langText">English</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleLanguage()" class="text-primary font-bold">EN</button>
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 text-2xl"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 p-4 space-y-4 shadow-xl">
+            <a href="javascript:void(0)" onclick="showPage('home')" data-key="nav_home" class="block font-bold text-gray-700">الرئيسية</a>
+            <a href="javascript:void(0)" onclick="showPage('about')" data-key="nav_about" class="block font-bold text-gray-700">من نحن</a>
+            <a href="javascript:void(0)" onclick="showPage('services')" data-key="nav_services" class="block font-bold text-gray-700">خدماتنا</a>
+            <a href="javascript:void(0)" onclick="showPage('portfolio')" data-key="nav_portfolio" class="block font-bold text-gray-700">أعمالنا</a>
+            <a href="javascript:void(0)" onclick="showPage('contact')" data-key="nav_contact" class="block font-bold text-gray-700">اتصل بنا</a>
+        </div>
+    </nav>
+
+    <!-- Page: Home -->
+    <div id="home" class="page-section active">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center pt-20 bg-slate-50 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -skew-x-12 transform origin-top"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="animate__animated animate__fadeInUp">
+                        <h1 class="text-4xl md:text-6xl font-black leading-tight mb-6">
+                            <span data-key="hero_h1_1" class="text-gray-900">نحو حضور أقوى…</span><br>
+                            <span data-key="hero_h1_2" class="text-primary">ونمو أذكى</span>
+                        </h1>
+                        <p data-key="hero_sub" class="text-lg text-gray-600 mb-10 max-w-lg leading-relaxed">
+                            نقدم حلولاً إعلامية وتسويقية رقمية متكاملة تهدف إلى بناء هويتك وتعزيز حضورك في السوق الرقمي، انطلاقاً من تعز.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="showPage('contact')" data-key="cta_get_started" class="bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:bg-opacity-90 transition">تواصل معنا</button>
+                            <button onclick="showPage('services')" data-key="cta_services" class="border-2 border-primary text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-primary hover:text-white transition">خدماتنا</button>
+                        </div>
+                    </div>
+                    <div class="animate__animated animate__fadeInRight">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" class="rounded-3xl shadow-2xl border-4 border-white" alt="Media Agency">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home: Services Summary -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 data-key="services_title" class="text-3xl md:text-4xl font-black mb-4">خدماتنا المتكاملة</h2>
+                    <div class="w-20 h-1.5 bg-secondary mx-auto rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="servicesSummary">
+                    <!-- Cards will be populated by JS -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page: About -->
+    <div id="about" class="page-section pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-24">
+                <div>
+                    <h2 data-key="about_h" class="text-4xl font-black mb-6 text-primary">حكاية تمام ميديا</h2>
+                    <p data-key="about_p" class="text-gray-600 leading-relaxed mb-6">تمام ميديا هي وكالة إعلامية وتسويقية متكاملة، تأسست لتكون المحرك الإبداعي للشركات في تعز واليمن. نجمع بين الفن والتكنولوجيا لنصنع قصص نجاح ملهمة.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <i class="fas fa-eye text-secondary mt-1"></i>
+                            <div>
+                                <h4 data-key="vision_h" class="font-bold">رؤيتنا</h4>
+                                <p data-key="vision_p" class="text-sm text-gray-500">الريادة في صناعة المحتوى الرقمي المبتكر في اليمن.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-2xl">
+                            <i class="fas fa-bullseye text-secondary mt-1"></i>
+                            <div>
+                                <h4 data-key="mission_h" class="font-bold">رسالتنا</h4>
+                                <p data-key="mission_p" class="text-sm text-gray-500">تمكين العلامات التجارية من الوصول إلى جمهورها بذكاء.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=400" class="rounded-2xl" alt="Team">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=400" class="rounded-2xl mt-8" alt="Office">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Services -->
+    <div id="services" class="page-section pt-32 pb-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 data-key="services_page_h" class="text-4xl font-black mb-4">حلولنا الإبداعية</h2>
+                <p data-key="services_page_p" class="text-gray-500">نحن نقدم خدمات متكاملة تغطي كافة احتياجاتك الرقمية</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="fullServicesGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Portfolio -->
+    <div id="portfolio" class="page-section pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 data-key="portfolio_h" class="text-4xl font-black mb-4 text-primary">معرض الأعمال</h2>
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <button onclick="filterPortfolio('all')" class="bg-primary text-white px-6 py-2 rounded-full font-bold">الكل</button>
+                    <button onclick="filterPortfolio('branding')" class="bg-gray-100 hover:bg-primary hover:text-white px-6 py-2 rounded-full font-bold transition">هوية بصرية</button>
+                    <button onclick="filterPortfolio('video')" class="bg-gray-100 hover:bg-primary hover:text-white px-6 py-2 rounded-full font-bold transition">فيديو</button>
+                    <button onclick="filterPortfolio('web')" class="bg-gray-100 hover:bg-primary hover:text-white px-6 py-2 rounded-full font-bold transition">تطوير مواقع</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="portfolioGrid">
+                <!-- Items populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page: Contact -->
+    <div id="contact" class="page-section pt-32 pb-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 data-key="contact_h" class="text-4xl font-black mb-8 text-secondary">دعنا نبدأ حكايتك</h2>
+                    <p data-key="contact_p" class="text-gray-400 mb-10 text-lg">نحن هنا لمساعدتك على تحقيق أهدافك التسويقية. تواصل معنا اليوم.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary"><i class="fas fa-map-marker-alt"></i></div>
+                            <span data-key="location">تعز، اليمن - شارع جمال</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center text-primary"><i class="fas fa-envelope"></i></div>
+                            <span>hello@tamammedia.com</span>
+                        </div>
+                        <a href="https://wa.me/967770000000" class="inline-flex items-center gap-3 bg-green-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-700 transition">
+                            <i class="fab fa-whatsapp text-2xl"></i>
+                            <span data-key="whatsapp_btn">تحدث معنا عبر واتساب</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl text-gray-800 shadow-2xl">
+                    <form onsubmit="event.preventDefault(); alert('تم الإرسال بنجاح!');" class="space-y-6">
+                        <div>
+                            <label data-key="form_name" class="block text-sm font-bold mb-2">الاسم بالكامل</label>
+                            <input type="text" required class="w-full bg-slate-50 border-0 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label data-key="form_phone" class="block text-sm font-bold mb-2">رقم الهاتف</label>
+                            <input type="tel" required class="w-full bg-slate-50 border-0 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label data-key="form_msg" class="block text-sm font-bold mb-2">رسالتك</label>
+                            <textarea rows="4" required class="w-full bg-slate-50 border-0 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <button type="submit" data-key="form_submit" class="w-full bg-secondary text-white font-bold py-4 rounded-xl shadow-lg hover:bg-opacity-90 transition">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-12 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="text-3xl font-black text-primary mb-8">TAMAM<span class="text-secondary">MEDIA</span></div>
+            <div class="flex justify-center space-x-6 rtl:space-x-reverse mb-8 text-2xl text-gray-400">
+                <a href="#" class="hover:text-primary"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="hover:text-secondary"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-primary"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-secondary"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="text-gray-500 text-sm font-bold">© 2025 <span data-key="footer_rights">تمام ميديا. جميع الحقوق محفوظة.</span></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data & Translations
+        const translations = {
+            ar: {
+                nav_home: "الرئيسية", nav_about: "من نحن", nav_services: "خدماتنا", nav_portfolio: "أعمالنا", nav_contact: "اتصل بنا",
+                hero_h1_1: "نحو حضور أقوى…", hero_h1_2: "ونمو أذكى", hero_sub: "نقدم حلولاً إعلامية وتسويقية رقمية متكاملة تهدف إلى بناء هويتك وتعزيز حضورك في السوق الرقمي، انطلاقاً من تعز.",
+                cta_get_started: "تواصل معنا", cta_services: "خدماتنا",
+                services_title: "خدماتنا المتكاملة", about_h: "حكاية تمام ميديا", about_p: "تمام ميديا هي وكالة إعلامية وتسويقية متكاملة، تأسست لتكون المحرك الإبداعي للشركات في تعز واليمن. نجمع بين الفن والتكنولوجيا لنصنع قصص نجاح ملهمة.",
+                vision_h: "رؤيتنا", vision_p: "الريادة في صناعة المحتوى الرقمي المبتكر في اليمن.",
+                mission_h: "رسالتنا", mission_p: "تمكين العلامات التجارية من الوصول إلى جمهورها بذكاء.",
+                services_page_h: "حلولنا الإبداعية", services_page_p: "نحن نقدم خدمات متكاملة تغطي كافة احتياجاتك الرقمية",
+                portfolio_h: "معرض الأعمال", contact_h: "دعنا نبدأ حكايتك", contact_p: "نحن هنا لمساعدتك على تحقيق أهدافك التسويقية. تواصل معنا اليوم.",
+                location: "تعز، اليمن - شارع جمال", whatsapp_btn: "تحدث معنا عبر واتساب",
+                form_name: "الاسم بالكامل", form_phone: "رقم الهاتف", form_msg: "رسالتك", form_submit: "إرسال الرسالة",
+                footer_rights: "تمام ميديا. جميع الحقوق محفوظة."
+            },
+            en: {
+                nav_home: "Home", nav_about: "About", nav_services: "Services", nav_portfolio: "Portfolio", nav_contact: "Contact",
+                hero_h1_1: "Stronger Presence...", hero_h1_2: "Smarter Growth", hero_sub: "We provide integrated media and marketing solutions aimed at building your identity and enhancing your digital presence, starting from Taiz.",
+                cta_get_started: "Contact Us", cta_services: "Our Services",
+                services_title: "Our Integrated Services", about_h: "The Tamam Story", about_p: "Tamam Media is a comprehensive agency founded to be the creative engine for businesses in Taiz and Yemen. We blend art and tech to create success stories.",
+                vision_h: "Vision", vision_p: "Leadership in the innovative digital content industry in Yemen.",
+                mission_h: "Mission", mission_p: "Empowering brands to reach their audience smartly.",
+                services_page_h: "Our Creative Solutions", services_page_p: "We provide full-spectrum services to cover all your digital needs.",
+                portfolio_h: "Portfolio", contact_h: "Start Your Story", contact_p: "We are here to help you achieve your goals. Contact us today.",
+                location: "Taiz, Yemen - Jamal St.", whatsapp_btn: "Chat on WhatsApp",
+                form_name: "Full Name", form_phone: "Phone Number", form_msg: "Message", form_submit: "Send Message",
+                footer_rights: "Tamam Media. All rights reserved."
+            }
+        };
+
+        const servicesData = [
+            { id: "branding", icon: "fas fa-palette", ar: "الهوية البصرية", en: "Branding", desc_ar: "تصميم شعارات وهوية بصرية متكاملة.", desc_en: "Logo and full brand identity design." },
+            { id: "social", icon: "fas fa-hashtag", ar: "إدارة التواصل", en: "Social Media", desc_ar: "إدارة احترافية لمنصات التواصل الاجتماعي.", desc_en: "Professional management of social platforms." },
+            { id: "video", icon: "fas fa-video", ar: "الإنتاج المرئي", en: "Media Production", desc_ar: "تصوير فيديو ومونتاج بجودة عالية.", desc_en: "High-quality video production and editing." },
+            { id: "web", icon: "fas fa-code", ar: "تطوير المواقع", en: "Web Development", desc_ar: "برمجة مواقع سريعة ومتجاوبة.", desc_en: "Fast and responsive web development." },
+            { id: "ads", icon: "fas fa-ad", ar: "حملات إعلانية", en: "Marketing Campaigns", desc_ar: "تخطيط وتنفيذ حملات إعلانية ممولة.", desc_en: "Planning and execution of paid ads." },
+            { id: "growth", icon: "fas fa-chart-line", ar: "حلول النمو", en: "Growth Solutions", desc_ar: "استراتيجيات لتوسيع نطاق أعمالك.", desc_en: "Strategies to scale your business." }
+        ];
+
+        const portfolioItems = [
+            { cat: 'branding', img: 'https://images.unsplash.com/photo-1558655146-d09347e92766', title_ar: 'هوية شركة الغد', title_en: 'Al-Ghad Identity' },
+            { cat: 'video', img: 'https://images.unsplash.com/photo-1492724441997-5dc865305da7', title_ar: 'فيديو وثائقي', title_en: 'Documentary Video' },
+            { cat: 'web', img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f', title_ar: 'متجر إلكتروني', title_en: 'E-commerce Store' },
+            { cat: 'branding', img: 'https://images.unsplash.com/photo-1597979732130-9d2ad18df38b', title_ar: 'شعار مطعم', title_en: 'Restaurant Logo' },
+            { cat: 'video', img: 'https://images.unsplash.com/photo-1582005450386-52b25f82d9bb', title_ar: 'إعلان تجاري', title_en: 'TV Commercial' }
+        ];
+
+        let currentLang = 'ar';
+
+        // --- Core Functions ---
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+            toggleMobileMenu(true);
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            document.documentElement.classList.toggle('lang-en');
+            
+            // Update static texts
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                el.innerText = translations[currentLang][key];
+            });
+
+            // Update UI elements
+            document.getElementById('langText').innerText = currentLang === 'ar' ? 'English' : 'عربي';
+            renderDynamicContent();
+        }
+
+        function toggleMobileMenu(forceClose = false) {
+            const menu = document.getElementById('mobileMenu');
+            if (forceClose) menu.classList.add('hidden');
+            else menu.classList.toggle('hidden');
+        }
+
+        function renderDynamicContent() {
+            // Render Home Summary (3 cards)
+            const summaryGrid = document.getElementById('servicesSummary');
+            summaryGrid.innerHTML = servicesData.slice(0,3).map(s => `
+                <div class="service-card p-8 bg-slate-50 rounded-3xl text-center border-2 border-transparent transition cursor-pointer" onclick="showPage('services')">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-2xl mx-auto mb-6">
+                        <i class="${s.icon}"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">${currentLang === 'ar' ? s.ar : s.en}</h3>
+                    <p class="text-gray-500 text-sm">${currentLang === 'ar' ? s.desc_ar : s.desc_en}</p>
+                </div>
+            `).join('');
+
+            // Render Full Services
+            const fullGrid = document.getElementById('fullServicesGrid');
+            fullGrid.innerHTML = servicesData.map(s => `
+                <div class="service-card p-10 bg-white rounded-3xl shadow-sm border-2 border-gray-100 transition">
+                    <div class="text-4xl text-primary mb-6"><i class="${s.icon}"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">${currentLang === 'ar' ? s.ar : s.en}</h3>
+                    <p class="text-gray-600 leading-relaxed">${currentLang === 'ar' ? s.desc_ar : s.desc_en}</p>
+                </div>
+            `).join('');
+
+            // Render Portfolio
+            filterPortfolio('all');
+        }
+
+        function filterPortfolio(cat) {
+            const grid = document.getElementById('portfolioGrid');
+            const items = cat === 'all' ? portfolioItems : portfolioItems.filter(i => i.cat === cat);
+            
+            grid.innerHTML = items.map(i => `
+                <div class="portfolio-item relative overflow-hidden rounded-2xl group cursor-pointer shadow-lg animate__animated animate__fadeIn">
+                    <img src="${i.img}?auto=format&fit=crop&q=80&w=600" class="w-full h-80 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="overlay absolute inset-0 bg-primary/90 opacity-0 transition-all flex flex-col justify-center items-center text-white p-6">
+                        <h4 class="text-xl font-bold mb-2">${currentLang === 'ar' ? i.title_ar : i.title_en}</h4>
+                        <p class="text-sm opacity-80 uppercase">${i.cat}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        window.onload = () => {
+            renderDynamicContent();
+        };
+    </script>
+</body>
+</html>
